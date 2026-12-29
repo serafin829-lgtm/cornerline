@@ -1,0 +1,13 @@
+{
+  "name": "cornerline",
+  "version": "0.1.0",
+  "description": "CornerLine — a voice-first boxing coach on Twilio ConversationRelay",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node src/index.mjs",
+    "test": "node --test tests/corner.test.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": { "ws": "^8.18.0" }
+}

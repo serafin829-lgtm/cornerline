@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CornerLine — Coach Vega in your corner</title>
+<meta name="description" content="A voice-first boxing coach you call. Twilio ConversationRelay demo." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span>CORNERLINE <small>Coach Vega · voice-first boxing coach</small></div>
+  <div class="status" id="status">Ready</div>
+</header>
+
+<main>
+  <section class="phone" aria-label="Demo phone">
+    <div class="phone-shell">
+      <div class="phone-top"><span>CornerLine</span><span id="clock">00:00</span></div>
+      <div class="caller">
+        <div class="avatar">CV</div>
+        <div>
+          <div class="name">Coach Vega</div>
+          <div class="sub" id="callState">Tap call to step into the ring</div>
+        </div>
+      </div>
+      <div class="now" id="now" aria-live="polite">Waiting for the bell</div>
+      <div class="roundbar">
+        <div><span class="k">Round</span><span class="v" id="round">–</span></div>
+        <div><span class="k">Combos</span><span class="v" id="combos">0</span></div>
+        <div><span class="k">Level</span><span class="v" id="level">–</span></div>
+      </div>
+      <div class="controls">
+        <button id="callBtn" class="call">Call Coach Vega</button>
+        <button id="micBtn" class="mic" disabled>Hold to talk</button>
+        <button id="hangBtn" class="hang" disabled>Hang up</button>
+      </div>
+      <form id="typeForm" class="type">
+        <input id="typeInput" placeholder="Or type what you would say…" autocomplete="off" disabled />
+        <button type="submit" disabled id="sendBtn">Send</button>
+      </form>
+      <div class="quick" id="quick">
+        <button data-say="I'm a beginner">Beginner</button>
+        <button data-say="Ready">Ready</button>
+        <button data-say="Slower">Slower</button>
+        <button data-say="Let's work defense">Defense</button>
+        <button data-say="Stop">Stop</button>
+        <button data-say="Soy principiante">Español</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="board" aria-label="Live corner board">
+    <div class="panel">
+      <h2>Live transcript</h2>
+      <ol id="transcript" class="transcript"><li class="empty">No call yet.</li></ol>
+    </div>
+    <div class="panel">
+      <h2>What the corner tracks</h2>
+      <dl class="facts">
+        <div><dt>Phase</dt><dd id="phase">–</dd></div>
+        <div><dt>Focus</dt><dd id="focus">–</dd></div>
+        <div><dt>Language</dt><dd id="lang">–</dd></div>
+        <div><dt>Barge-ins</dt><dd id="barge">0</dd></div>
+        <div><dt>Booking</dt><dd id="booking">–</dd></div>
+        <div><dt>Returning caller</dt><dd id="returning">–</dd></div>
+      </dl>
+      <h2>How it works</h2>
+      <p class="how">A phone call reaches Twilio. <b>ConversationRelay</b> turns speech into text and streams it over a WebSocket to this server. The corner engine keeps the round clock, builds legal combinations for the caller's level, stops instantly on pain, and remembers the caller for next time. Replies stream back as text and Twilio speaks them. Interrupt the coach mid-sentence and it listens.</p>
+    </div>
+  </section>
+</main>
+<footer>Demo phone speaks the same ConversationRelay protocol as a real Twilio call. Built for the Twilio Voice AI Hackathon.</footer>
+<script src="/app.js" type="module"></script>
+</body>
+</html>
